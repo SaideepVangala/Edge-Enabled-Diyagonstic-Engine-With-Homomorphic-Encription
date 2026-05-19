@@ -1,0 +1,218 @@
+<html>
+
+<head>
+	<title>User Registration - Multivariate Diagnostic Engine</title>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" type="text/css" href="../static/style.css" />
+	<script language="javascript">
+		function validate(formObj) {
+			if (formObj.t1.value.length == 0) {
+				alert("Please Enter Username");
+				formObj.t1.focus();
+				return false;
+			}
+			if (formObj.t2.value.length == 0) {
+				alert("Please Enter Password");
+				formObj.t2.focus();
+				return false;
+			}
+			if (formObj.t3.value.length == 0) {
+				alert("Please Enter Contact No");
+				formObj.t3.focus();
+				return false;
+			}
+			if (!formObj.t3.value.match(/^\d{10}$/)) {
+				window.alert("Valid phone no must be enter");
+				document.f1.t3.focus();
+				return false;
+			}
+			if (formObj.t4.value.length == 0) {
+				alert("Please Enter Email ID");
+				formObj.t4.focus();
+				return false;
+			}
+			var filter = /^([a-zA-Z0-9_\.\-])+\@([a-z]+\.)+(com)+$/;
+			if (!filter.test(formObj.t4.value)) {
+				window.alert('Please enter valid email address');
+				document.f1.t4.focus();
+				return false;
+			}
+			if (formObj.t5.value.length == 0) {
+				alert("Please Enter Address");
+				formObj.t5.focus();
+				return false;
+			}
+
+			formObj.actionUpdateData.value = "update";
+			return true;
+		}
+	</script>
+	<style>
+		.form-actions {
+			text-align: center;
+			margin-top: 20px;
+		}
+
+		.form-actions input[type="submit"] {
+			width: 160px;
+			height: 45px;
+			padding: 0;
+			font-size: 1em;
+			background: #4A90E2;
+			color: #ffffff;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		.form-actions input[type="submit"]:hover {
+			background: #357ABD;
+		}
+
+		.signup-container {
+			max-width: 600px;
+			margin: 2rem auto;
+			padding: 2rem;
+			background: rgba(255, 255, 255, 0.95);
+			border-radius: 12px;
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+		}
+
+		.registration-icon {
+			text-align: center;
+			margin-bottom: 1.5rem;
+		}
+	</style>
+</head>
+
+<body>
+	<div id="wrapper">
+		<div id="header">
+			<div id="logo">
+				<h1>Edge-Enabled Diagnostic Engine with Homomorphic Encryption for Real-Time Medical Decision Support</h1>
+			</div>
+			<div id="slogan">
+
+			</div>
+		</div>
+		<div id="menu">
+			<ul>
+				<li class="active"><a href="/">Home</a></li>
+				<li><a href="Login">User Login</a></li>
+				<li><a href="Signup">New User Signup</a></li>
+			</ul> <br class="clearfix" />
+		</div>
+
+		<div id="page">
+			<div class="signup-container">
+				<!-- Registration Icon SVG -->
+				<div class="registration-icon">
+					<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+						<defs>
+							<linearGradient id="userGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+								<stop offset="0%" style="stop-color:#50C878;stop-opacity:1" />
+								<stop offset="100%" style="stop-color:#45B866;stop-opacity:1" />
+							</linearGradient>
+						</defs>
+
+						<!-- User Circle -->
+						<circle cx="50" cy="50" r="45" fill="none" stroke="url(#userGrad)" stroke-width="3">
+							<animate attributeName="stroke-dasharray" from="0,283" to="283,0" dur="2s"
+								repeatCount="indefinite" />
+						</circle>
+
+						<!-- User Icon -->
+						<circle cx="50" cy="35" r="12" fill="url(#userGrad)" />
+						<path d="M 30 65 Q 30 50 50 50 Q 70 50 70 65 L 70 70 L 30 70 Z" fill="url(#userGrad)" />
+
+						<!-- Plus Sign -->
+						<g transform="translate(70, 70)">
+							<circle cx="0" cy="0" r="15" fill="#4A90E2" />
+							<rect x="-8" y="-2" width="16" height="4" fill="white" rx="1" />
+							<rect x="-2" y="-8" width="4" height="16" fill="white" rx="1" />
+						</g>
+					</svg>
+				</div>
+
+				<form name="f1" action="/SignupAction" method="post" OnSubmit="return validate(this);">
+					<h2 style="text-align: center; color: #2C3E50; margin-bottom: 1.5rem;">
+						<b>New User Registration</b>
+					</h2>
+
+					<font size="" color="red">
+						<center>{{ error }}</center>
+					</font>
+
+					<table align="center" width="100%" style="border: none;">
+						<tr>
+							<td><b>Username</b></td>
+							<td><input type="text" name="t1" style="font-family: 'Segoe UI', sans-serif; width: 100%;"
+									size=30 /></td>
+						</tr>
+
+						<tr>
+							<td><b>Password</b></td>
+							<td><input type="password" name="t2"
+									style="font-family: 'Segoe UI', sans-serif; width: 100%;" size=30 /></td>
+						</tr>
+
+						<tr>
+							<td><b>Age</b></td>
+							<td><input type="number" name="age"
+									style="font-family: 'Segoe UI', sans-serif; width: 100%;" required /></td>
+						</tr>
+
+						<tr>
+							<td><b>Gender</b></td>
+							<td>
+								<select name="gender"
+									style="font-family: 'Segoe UI', sans-serif; width: 100%; height: 30px;">
+									<option value="Male">Male</option>
+									<option value="Female">Female</option>
+									<option value="Other">Other</option>
+								</select>
+							</td>
+						</tr>
+
+						<tr>
+							<td><b>Contact&nbsp;No</b></td>
+							<td><input type="text" name="t3" style="font-family: 'Segoe UI', sans-serif; width: 100%;"
+									size=30 /></td>
+						</tr>
+
+						<tr>
+							<td><b>Email ID</b></td>
+							<td><input type="text" name="t4" style="font-family: 'Segoe UI', sans-serif; width: 100%;"
+									size=30 /></td>
+						</tr>
+
+						<tr>
+							<td><b>Address</b></td>
+							<td><input type="text" name="t5" style="font-family: 'Segoe UI', sans-serif; width: 100%;"
+									size=30 /></td>
+						</tr>
+
+						<td colspan="2">
+							<div class="form-actions">
+								<input type="submit" value="Register">
+							</div>
+						</td>
+						</tr>
+					</table>
+				</form>
+
+				<!-- Registration Benefits -->
+				<div
+					style="margin-top: 2rem; padding: 1rem; background: rgba(80, 200, 120, 0.05); border-radius: 8px; border-left: 4px solid #50C878;">
+					<p style="margin: 0; font-size: 0.9rem; color: #5A6C7D;">
+						✓ <strong>Secure Access:</strong> Get personalized medical diagnostic services with complete
+						data privacy
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</body>
+
+</html>

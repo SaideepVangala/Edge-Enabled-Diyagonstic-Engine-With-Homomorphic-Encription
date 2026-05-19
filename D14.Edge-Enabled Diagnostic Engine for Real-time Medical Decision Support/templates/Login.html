@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+	<meta name="description" content="Secure Login - Multivariate Diagnostic Engine" />
+	<meta name="keywords" content="secure login, medical diagnosis, healthcare" />
+	<title>Secure Login - Multivariate Diagnostic Engine</title>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+	<link rel="stylesheet" type="text/css" href="../static/style.css" />
+	<script language="javascript">
+		function checkFields(f1) {
+			if (f1.t1.value.length == 0) {
+				alert("Please Enter username");
+				f1.t1.focus();
+				return false;
+			}
+			if (f1.t2.value.length == 0) {
+				alert("Please Enter password");
+				f1.t2.focus();
+				return false;
+			}
+			return true;
+		}
+	</script>
+	<style>
+		.form-actions {
+			text-align: center;
+			margin-top: 20px;
+		}
+
+		.form-actions input[type="submit"] {
+			padding: 10px 30px;
+			font-size: 1em;
+			background: #4A90E2;
+			color: #ffffff;
+			border: none;
+			border-radius: 4px;
+			cursor: pointer;
+		}
+
+		.form-actions input[type="submit"]:hover {
+			background: #357ABD;
+		}
+
+		.login-container {
+			max-width: 500px;
+			margin: 2rem auto;
+			padding: 2rem;
+			background: rgba(255, 255, 255, 0.95);
+			border-radius: 12px;
+			box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+		}
+
+		.security-badge {
+			text-align: center;
+			margin-bottom: 1.5rem;
+		}
+	</style>
+</head>
+
+<body>
+	<div id="wrapper">
+		<div id="header">
+			<div id="logo">
+				<h3>
+					<font size="5" color="white">Edge-Enabled Diagnostic Engine with Homomorphic Encryption for Real-Time Medical Decision Support</font>
+				</h3>
+			</div>
+			<div id="slogan"></div>
+		</div>
+
+		<div id="menu">
+			<ul>
+				<li class="active"><a href="/">Home</a></li>
+				<li><a href="Login">User Login</a></li>
+				<li><a href="Signup">New User Signup</a></li>
+			</ul>
+			<br class="clearfix" />
+		</div>
+
+		<div id="page">
+			<div class="login-container">
+				<!-- Security Badge SVG -->
+				<div class="security-badge">
+					<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+						<defs>
+							<linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+								<stop offset="0%" style="stop-color:#4A90E2;stop-opacity:1" />
+								<stop offset="100%" style="stop-color:#357ABD;stop-opacity:1" />
+							</linearGradient>
+							<linearGradient id="lockGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+								<stop offset="0%" style="stop-color:#50C878;stop-opacity:1" />
+								<stop offset="100%" style="stop-color:#45B866;stop-opacity:1" />
+							</linearGradient>
+						</defs>
+
+						<!-- Shield -->
+						<path d="M 60 10 L 90 25 L 90 60 Q 90 85 60 100 Q 30 85 30 60 L 30 25 Z" fill="url(#shieldGrad)"
+							opacity="0.9">
+							<animate attributeName="opacity" values="0.9;1;0.9" dur="2s" repeatCount="indefinite" />
+						</path>
+
+						<!-- Lock Icon -->
+						<g transform="translate(60, 55)">
+							<rect x="-12" y="0" width="24" height="20" fill="url(#lockGrad)" rx="2" />
+							<path d="M -8 0 L -8 -8 Q -8 -15 0 -15 Q 8 -15 8 -8 L 8 0" stroke="url(#lockGrad)"
+								stroke-width="3" fill="none" />
+							<circle cx="0" cy="10" r="3" fill="white" />
+						</g>
+
+						<!-- Pulse rings -->
+						<circle cx="60" cy="60" r="45" fill="none" stroke="#4A90E2" stroke-width="2" opacity="0.3">
+							<animate attributeName="r" from="45" to="55" dur="2s" repeatCount="indefinite" />
+							<animate attributeName="opacity" from="0.3" to="0" dur="2s" repeatCount="indefinite" />
+						</circle>
+					</svg>
+				</div>
+
+				<form name="f1" action="/UserLogin" method="post" OnSubmit="return checkFields(this);">
+					<h2 style="text-align: center; color: #2C3E50; margin-bottom: 1.5rem;">
+						<b>Secure User Login</b>
+					</h2>
+					<font size="" color="red">
+						<center>{{ error }}</center>
+					</font>
+
+					<table align="center" width="100%" style="border: none;">
+						<tr>
+							<td>
+								<font size="" color="black">Username</font>
+							</td>
+							<td><input type="text" name="t1" style="font-family: 'Segoe UI', sans-serif; width: 100%;"
+									size="30" /></td>
+						</tr>
+						<tr>
+							<td>
+								<font size="" color="black">Password</font>
+							</td>
+							<td><input type="password" name="t2"
+									style="font-family: 'Segoe UI', sans-serif; width: 100%;" size="30" /></td>
+						</tr>
+						<tr>
+							<td colspan="2">
+								<div class="form-actions">
+									<input type="submit" value="Login">
+								</div>
+							</td>
+						</tr>
+					</table>
+				</form>
+
+				<!-- Security Features -->
+				<div
+					style="margin-top: 2rem; padding: 1rem; background: rgba(74, 144, 226, 0.05); border-radius: 8px; border-left: 4px solid #4A90E2;">
+					<p style="margin: 0; font-size: 0.9rem; color: #5A6C7D;">
+						🔒 <strong>Secure Authentication:</strong> Your credentials are protected with industry-standard
+						encryption
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

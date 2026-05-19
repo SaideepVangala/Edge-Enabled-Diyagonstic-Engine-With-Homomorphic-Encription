@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Exploratory Data Analysis - MediSecure</title>
+    <link rel="stylesheet" type="text/css" href="../static/style.css" />
+    <style>
+        .eda-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dataset-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .plot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .plot-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e1e8ed;
+        }
+
+        .plot-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+
+        .dataset-title {
+            color: #2C3E50;
+            border-bottom: 3px solid #4A90E2;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #7f8c8d;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper">
+        <div id="header">
+            <h3>
+                <font size="5" color="white">Edge-Enabled Diagnostic Engine with Homomorphic Encryption for Real-Time Medical Decision Support</font>
+            </h3>
+        </div>
+
+        <div id="menu">
+            <ul>
+                <li><a href="/selectdata">Multi Variate Secure Diagnosis</a></li>
+                <li><a href="/TrainML">Train ML Models</a></li>
+                <li><a href="/selecttest">Predict Data</a></li>
+                <li class="active"><a href="/EDA">EDA</a></li>
+                <li><a href="/">Logout</a></li>
+            </ul>
+        </div>
+
+        <div id="page">
+            <div class="eda-container">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <h2>Comprehensive Data Analysis</h2>
+                    <p>Visualizing feature distributions, correlations, and statistical summaries for medical datasets.
+                    </p>
+                </div>
+
+                {% if data %}
+                {% for dataset_name, plots in data.items() %}
+                <div class="dataset-section">
+                    <h2 class="dataset-title">{{ dataset_name|capitalize }} Dataset Analysis</h2>
+
+                    {% if plots %}
+                    <div class="plot-grid">
+                        {% for plot in plots %}
+                        <div class="plot-card">
+                            <img src="{{ url_for('static', filename='results/' + plot) }}" alt="EDA Plot">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="no-data">
+                    <p>No plots generated for this dataset. Please ensure the dataset file exists.</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="no-data">
+                <h3>No Analysis Data Available</h3>
+                <p>Unable to load datasets or generate plots.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>
